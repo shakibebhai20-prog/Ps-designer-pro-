@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pa designer pro | Modern Creative Portfolio</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;850&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#e6f4ea',
+                            medium: '#10b981', // Glowing Emerald
+                            dark: '#047857',
+                            bg: '#08130f',     // dynamic হালকা কালো সবুজ ব্যাকগ্রাউন্ড
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fade-In and Fade-Out on Scroll Style */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+        .scroll-fade.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 4K sharp image rendering */
+        .image-4k-render {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: auto;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+    </style>
+</head>
+<body class="bg-[#08130f] text-zinc-100 min-h-screen selection:bg-brand-medium selection:text-zinc-950">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-[#08130f]/95 border-b border-[#142d23] backdrop-blur">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo with Portrait Image (Dynamic via DB) -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-medium">
+                    <img id="nav-logo-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80" alt="Pa designer pro avatar" class="w-full h-full object-cover">
+                </div>
+                <span class="font-extrabold text-xl tracking-tight text-white">Pa designer pro</span>
+            </a>
+
+            <!-- Desk Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#thumbnails" class="hover:text-brand-medium transition-colors">Thumbnails</a>
+                <a href="#logos" class="hover:text-brand-medium transition-colors">Logos</a>
+                <a href="#banners" class="hover:text-brand-medium transition-colors">Banners</a>
+                <a href="#posters" class="hover:text-brand-medium transition-colors">Posters</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <!-- Hamburger Menu Button -->
+                <button onclick="toggleSidebar()" class="p-2 border border-[#142d23] rounded-md hover:bg-[#0e2019] transition-colors">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Drawer Mobile Sidebar (Matching Screenshot Layout) -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 z-40 bg-black/75 hidden transition-opacity duration-300"></div>
+    
+    <div id="sidebar-drawer" class="fixed inset-y-0 right-0 z-50 w-80 bg-[#08130f] border-l border-[#142d23] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6">
+        <div>
+            <div class="flex justify-end mb-6">
+                <button onclick="toggleSidebar()" class="text-zinc-400 hover:text-white p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Search Box in Sidebar -->
+            <div class="relative mb-8">
+                <input type="text" id="sidebar-search" oninput="searchPortfolio(this.value)" placeholder="Search..." class="w-full bg-[#0e2019] border border-[#1a3b2e] rounded-lg py-2.5 pl-4 pr-10 text-sm text-white outline-none focus:border-brand-medium">
+                <span class="absolute right-3.5 top-3 text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+            </div>
+
+            <!-- Sidebar Links -->
+            <nav class="flex flex-col text-md font-medium text-zinc-300 gap-1">
+                <a href="#thumbnails" onclick="toggleSidebar()" class="py-3 px-2 rounded-md hover:bg-[#0e2019] hover:text-brand-medium transition-all">Thumbnails</a>
+                <a href="#logos" onclick="toggleSidebar()" class="py-3 px-2 rounded-md hover:bg-[#0e2019] hover:text-brand-medium transition-all">Logos</a>
+                <a href="#banners" onclick="toggleSidebar()" class="py-3 px-2 rounded-md hover:bg-[#0e2019] hover:text-brand-medium transition-all">Banners</a>
+                <a href="#posters" onclick="toggleSidebar()" class="py-3 px-2 rounded-md hover:bg-[#0e2019] hover:text-brand-medium transition-all">Posters</a>
+            </nav>
+
+            <!-- Dynamic Sidebar Phone Number -->
+            <div class="mt-8 pt-6 border-t border-[#142d23] flex items-center gap-3 text-zinc-400">
+                <svg class="w-5 h-5 text-brand-medium" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                <span id="sidebar-phone" class="text-sm font-medium">+1 555-555-5556</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-3 mt-auto">
+            <a href="admin.html" class="text-center text-sm font-medium text-zinc-400 hover:text-white py-2 transition-colors">Sign in</a>
+            <a href="#contact" onclick="toggleSidebar()" class="bg-[#0e2019] hover:bg-[#153127] border border-[#1c4033] text-zinc-300 font-semibold py-3.5 rounded-lg text-center text-sm transition-colors">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="py-24 md:py-36 overflow-hidden relative">
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#10b981]/5 via-transparent to-[#10b981]/5 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center px-6 relative z-10 scroll-fade">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#10b981]/10 text-brand-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-brand-medium animate-pulse"></span>
+                Creative Design Lab
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-6 text-white">
+                Modern <span class="text-brand-medium">Designs</span> Crafted with Absolute Precision.
+            </h1>
+            <p class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto font-light mb-10">
+                A digital portfolio featuring sharp designs, custom corporate concepts, and premium visual layout mockups.
+            </p>
+        </div>
+    </section>
+
+    <!-- Portfolio Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12 space-y-32">
+        <!-- Thumbnails -->
+        <section id="thumbnails" class="scroll-fade">
+            <div class="border-l-4 border-brand-medium pl-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">Dynamic Thumbnails</h2>
+                <p class="text-zinc-500 text-sm mt-1">High conversion layout templates.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8" id="thumbnails-grid"></div>
+        </section>
+
+        <!-- Logos -->
+        <section id="logos" class="scroll-fade">
+            <div class="border-l-4 border-brand-medium pl-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">Iconic Logos</h2>
+                <p class="text-zinc-500 text-sm mt-1">Modern corporate identity branding.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8" id="logos-grid"></div>
+        </section>
+
+        <!-- Banners -->
+        <section id="banners" class="scroll-fade">
+            <div class="border-l-4 border-brand-medium pl-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">Cover Banners</h2>
+                <p class="text-zinc-500 text-sm mt-1">Banner configurations for LinkedIn, Twitter & Web.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8" id="banners-grid"></div>
+        </section>
+
+        <!-- Posters -->
+        <section id="posters" class="scroll-fade">
+            <div class="border-l-4 border-brand-medium pl-4 mb-8">
+                <h2 class="text-3xl font-bold text-white">Creative Posters</h2>
+                <p class="text-zinc-500 text-sm mt-1">Artworks, typography, and visual poster designs.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8" id="posters-grid"></div>
+        </section>
+
+        <!-- Dynamic Featured Video Player -->
+        <section id="featured-video-section" class="py-16 border-t border-[#142d23] scroll-fade hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="border-l-4 border-brand-medium pl-4 mb-8 text-left">
+                    <h2 class="text-2xl font-bold text-white">Featured Presentation Video</h2>
+                    <p class="text-zinc-500 text-sm mt-1">Watch our workflow, presentation and digital assets design process.</p>
+                </div>
+                <!-- Aspect ratio responsive container for YouTube video -->
+                <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#142d23] bg-[#0e2019] shadow-2xl">
+                    <iframe id="featured-video-iframe" class="absolute inset-0 w-full h-full" src="" title="Featured Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 border-t border-[#142d23] bg-[#050c08] scroll-fade">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">Let's Pitch Your Next Project</h2>
+            <p class="text-zinc-500 max-w-xl mx-auto mb-10 font-light">Get custom consultation for digital covers, identity concepts, and robust illustrations.</p>
+            <a href="mailto:hello@padesignerpro.com" class="inline-block bg-brand-medium hover:bg-brand-dark text-zinc-950 hover:text-white font-bold px-8 py-4 rounded-md transition-all text-lg shadow-lg shadow-brand-medium/10 mb-8">hello@padesignerpro.com</a>
+            
+            <!-- Light social media SVG icons -->
+            <div class="flex justify-center gap-6 mt-4">
+                <a id="footer-facebook" href="#" target="_blank" class="text-zinc-600 hover:text-brand-medium transition-colors" title="Facebook">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+                </a>
+                <a id="footer-youtube" href="#" target="_blank" class="text-zinc-600 hover:text-brand-medium transition-colors" title="YouTube">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a id="footer-telegram" href="#" target="_blank" class="text-zinc-600 hover:text-brand-medium transition-colors" title="Telegram">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .32z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#142d23] py-12 text-sm text-zinc-600 bg-[#050c08]/40">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p>&copy; 2026 Pa designer pro. Crafted with precision.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase System Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ⚠️ বসিয়ে দিন আপনার ফায়ারবেস প্রজেক্টের কনফিগ ডাটা ⚠️
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let localPortfolioItems = [];
+
+        // Dynamic Portfolio items
+        const q = query(collection(db, "portfolio_items"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snapshot) => {
+            localPortfolioItems = [];
+            snapshot.forEach((doc) => {
+                localPortfolioItems.push({ id: doc.id, ...doc.data() });
+            });
+            renderPortfolio(localPortfolioItems);
+        });
+
+        // Dynamic Global Settings Query (Phone, Logo, Socials, Video URL)
+        onSnapshot(doc(db, "settings", "contact_info"), (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                
+                // 1. Phone Update
+                document.getElementById('sidebar-phone').innerText = data.phone || '+1 555-555-5556';
+                
+                // 2. Logo Image Update
+                if (data.logoUrl) {
+                    document.getElementById('nav-logo-img').src = data.logoUrl;
+                }
+                
+                // 3. Social Media Links
+                document.getElementById('footer-facebook').href = data.facebook || '#';
+                document.getElementById('footer-youtube').href = data.youtube || '#';
+                document.getElementById('footer-telegram').href = data.telegram || '#';
+
+                // 4. Embedded Video Player
+                const videoSection = document.getElementById('featured-video-section');
+                const iframe = document.getElementById('featured-video-iframe');
+                if (data.videoUrl) {
+                    const embedUrl = getYoutubeEmbedUrl(data.videoUrl);
+                    if (embedUrl) {
+                        iframe.src = embedUrl;
+                        videoSection.classList.remove('hidden');
+                    } else {
+                        videoSection.classList.add('hidden');
+                    }
+                } else {
+                    videoSection.classList.add('hidden');
+                }
+            }
+        });
+
+        // Helper function to extract and convert youtube watch links into embedded player links safely
+        function getYoutubeEmbedUrl(url) {
+            if (!url) return '';
+            let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            let match = url.match(regExp);
+            if (match && match[2].length == 11) {
+                return 'https://www.youtube.com/embed/' + match[2];
+            }
+            if (url.includes('embed') || url.includes('player')) {
+                return url;
+            }
+            return '';
+        }
+
+        // Render grids
+        function renderPortfolio(items) {
+            const grids = {
+                thumbnail: document.getElementById('thumbnails-grid'),
+                logo: document.getElementById('logos-grid'),
+                banner: document.getElementById('banners-grid'),
+                poster: document.getElementById('posters-grid')
+            };
+
+            Object.values(grids).forEach(grid => grid.innerHTML = '');
+
+            items.forEach(item => {
+                const gridElement = grids[item.category];
+                if (gridElement) {
+                    const card = createCard(item);
+                    gridElement.appendChild(card);
+                }
+            });
+
+            if (grids.thumbnail.children.length === 0) grids.thumbnail.innerHTML = `<p class="text-zinc-600 col-span-3 py-4 text-center">No thumbnails uploaded yet.</p>`;
+            if (grids.logo.children.length === 0) grids.logo.innerHTML = `<p class="text-zinc-600 col-span-3 py-4 text-center">No logos uploaded yet.</p>`;
+            if (grids.banner.children.length === 0) grids.banner.innerHTML = `<p class="text-zinc-600 col-span-2 py-4 text-center">No banners uploaded yet.</p>`;
+            if (grids.poster.children.length === 0) grids.poster.innerHTML = `<p class="text-zinc-600 col-span-4 py-4 text-center">No posters uploaded yet.</p>`;
+        }
+
+        function createCard(item) {
+            const div = document.createElement('div');
+            
+            if (item.category === 'banner') {
+                div.className = "group flex flex-col gap-4";
+                div.innerHTML = `
+                    <div class="overflow-hidden rounded-lg bg-[#0e2019] border border-[#142d23] shadow-lg">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-auto block group-hover:scale-102 transition-transform duration-500 image-4k-render">
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg group-hover:text-brand-medium transition-colors">${item.title}</h4>
+                        <p class="text-sm text-zinc-500">${item.subtitle || 'Social Media Banner'}</p>
+                    </div>
+                `;
+            } else if (item.category === 'poster') {
+                div.className = "group flex flex-col gap-4";
+                div.innerHTML = `
+                    <div class="overflow-hidden rounded-lg bg-[#0e2019] border border-[#142d23] shadow-lg">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-auto block group-hover:scale-105 transition-transform duration-500 image-4k-render">
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-base group-hover:text-brand-medium transition-colors">${item.title}</h4>
+                        <p class="text-xs text-zinc-500">${item.subtitle || 'Creative Poster artwork'}</p>
+                    </div>
+                `;
+            } else if (item.category === 'logo') {
+                div.className = "group flex flex-col gap-4";
+                div.innerHTML = `
+                    <div class="overflow-hidden rounded-lg aspect-square bg-[#0e2019] border border-[#142d23] shadow-lg">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 image-4k-render">
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg group-hover:text-brand-medium transition-colors">${item.title}</h4>
+                        <p class="text-sm text-zinc-500">${item.subtitle || 'Custom Logo Identity'}</p>
+                    </div>
+                `;
+            } else {
+                div.className = "group flex flex-col gap-4";
+                div.innerHTML = `
+                    <div class="overflow-hidden rounded-lg aspect-video bg-[#0e2019] border border-[#142d23] shadow-lg">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 image-4k-render">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold text-lg group-hover:text-brand-medium transition-colors">${item.title}</h4>
+                            <p class="text-sm text-zinc-500">${item.subtitle || 'High Clickrate Concept'}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            return div;
+        }
+
+        window.searchPortfolio = function(queryStr) {
+            const lowerCaseQuery = queryStr.toLowerCase().trim();
+            if (!lowerCaseQuery) {
+                renderPortfolio(localPortfolioItems);
+                return;
+            }
+            const filtered = localPortfolioItems.filter(item => {
+                const titleMatch = item.title && item.title.toLowerCase().includes(lowerCaseQuery);
+                const subtitleMatch = item.subtitle && item.subtitle.toLowerCase().includes(lowerCaseQuery);
+                return titleMatch || subtitleMatch;
+            });
+            renderPortfolio(filtered);
+        }
+
+        window.toggleSidebar = function() {
+            const drawer = document.getElementById('sidebar-drawer');
+            const overlay = document.getElementById('sidebar-overlay');
+            drawer.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade').forEach(section => {
+            scrollObserver.observe(section);
+        });
+    </script>
+</body>
+</html>
